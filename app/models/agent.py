@@ -107,7 +107,7 @@ class AgentRunLog(BaseModel):
     )
     level: Mapped[str] = mapped_column(String(20), nullable=False)
     message: Mapped[str] = mapped_column(Text, nullable=False)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    log_metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
 
     agent_run: Mapped["AgentRun"] = relationship("AgentRun", back_populates="logs")
 
